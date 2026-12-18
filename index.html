@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookDiwa — ระบบยืม–คืนหนังสือห้องสมุดที่ใช้งานง่าย รองรับภาษาไทยและบันทึกข้อมูลอัตโนมัติในอุปกรณ์">
+  <meta name="theme-color" content="#1B6CE5">
+  <title>แดชบอร์ด • BookDiwa ระบบยืม–คืนหนังสือ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Trirong:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <main class="login-view" id="loginView" hidden>
+    <section class="login-hero" aria-label="แนะนำระบบห้องสมุด BookDiwa">
+      <div class="login-hero-decor" aria-hidden="true">
+        <span class="hero-ring"></span>
+        <span class="hero-orb hero-orb-1"></span>
+        <span class="hero-orb hero-orb-2"></span>
+        <span class="hero-orb hero-orb-3"></span>
+        <span class="hero-book hero-book-1"><span>📖</span></span>
+        <span class="hero-book hero-book-2"><span>📚</span></span>
+        <span class="hero-book hero-book-3"><span>📕</span></span>
+        <span class="hero-book hero-book-4"><span>📗</span></span>
+        <span class="hero-book hero-book-5"><span>📘</span></span>
+        <span class="hero-book hero-book-6"><span>📙</span></span>
+      </div>
+      <div class="login-hero-inner">
+        <div class="brand login-brand">
+          <div class="brand-mark"><span data-icon="bookOpen" data-size="24"></span></div>
+          <div class="brand-text">
+            <span class="brand-name">BookDiwa</span>
+            <span class="brand-sub">ระบบยืม–คืนหนังสือ</span>
+          </div>
+        </div>
+        <p class="login-hero-eyebrow">ห้องสมุดออนไลน์สำหรับทุกคน</p>
+        <h1 class="login-hero-title">จัดการหนังสือ การยืม–คืน<br>และสมาชิก<em>ได้ในที่เดียว</em></h1>
+        <p class="login-hero-text">ระบบห้องสมุดภาษาไทยที่ใช้งานง่าย พร้อมระบบทศนิยมดิวอี้สำหรับจัดหมวดหมู่หนังสือ และแดชบอร์ดติดตามงานยืม–คืนแบบเรียลไทม์</p>
+        <ul class="login-features">
+          <li>
+            <span class="login-feature-icon" data-icon="return" data-size="18"></span>
+            <div><strong>ยืม–คืนอัตโนมัติ</strong><span>ตัดสต็อกและคำนวณค่าปรับเกินกำหนดให้ทันที</span></div>
+          </li>
+          <li>
+            <span class="login-feature-icon" data-icon="layers" data-size="18"></span>
+            <div><strong>ระบบทศนิยมดิวอี้</strong><span>จัดหนังสือครบ 10 หมวดหลัก ตั้งแต่ 000 ถึง 900</span></div>
+          </li>
+          <li>
+            <span class="login-feature-icon" data-icon="bell" data-size="18"></span>
+            <div><strong>แจ้งเตือนเกินกำหนด</strong><span>เห็นรายการค้างคืนและค่าปรับได้ชัดเจน</span></div>
+          </li>
+          <li>
+            <span class="login-feature-icon" data-icon="shield" data-size="18"></span>
+            <div><strong>แยกสิทธิ์การใช้งาน</strong><span>ผู้ดูแลระบบจัดการบัญชีและกฎ • บรรณารักษ์ทำงานประจำวัน</span></div>
+          </li>
+        </ul>
+        <div class="login-hero-foot">
+          <div class="login-stat"><strong>10</strong><span>หมวดหมู่ดิวอี้</span></div>
+          <div class="login-stat"><strong>24/7</strong><span>ใช้งานได้ทุกที่</span></div>
+          <div class="login-stat"><strong>100%</strong><span>ภาษาไทย</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="brand login-mobile-brand">
+          <div class="brand-mark"><span data-icon="bookOpen" data-size="22"></span></div>
+          <div class="brand-text">
+            <span class="brand-name">BookDiwa</span>
+            <span class="brand-sub">ระบบยืม–คืนหนังสือ</span>
+          </div>
+        </div>
+        <div class="login-card-head">
+          <p class="eyebrow">เข้าสู่ระบบ</p>
+          <h2 id="loginTitle">ยินดีต้อนรับกลับมา</h2>
+          <p>เข้าสู่ระบบเพื่อจัดการงานห้องสมุดตามสิทธิ์ของคุณ</p>
+        </div>
+
+        <div class="login-alert" id="loginAlert" role="alert" hidden>
+          <span data-icon="alertCircle" data-size="18"></span>
+          <span id="loginAlertText"></span>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginUsername">ชื่อผู้ใช้</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" data-icon="user" data-size="18"></span>
+              <input type="text" id="loginUsername" name="username" placeholder="กรอกชื่อผู้ใช้" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24">
+            </div>
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="loginPassword">รหัสผ่าน</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" data-icon="lock" data-size="18"></span>
+              <input type="password" id="loginPassword" name="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" maxlength="64">
+              <button class="password-toggle" type="button" id="togglePassword" data-action="toggle-password" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><span data-icon="eye" data-size="18"></span></button>
+            </div>
+            <p class="field-error"></p>
+          </div>
+          <div class="login-options">
+            <label class="check-inline" for="loginRemember">
+              <input type="checkbox" id="loginRemember" checked>
+              <span>จดจำการเข้าสู่ระบบในอุปกรณ์นี้</span>
+            </label>
+          </div>
+          <button class="btn btn-primary btn-lg login-submit" type="submit">
+            <span data-icon="arrowRight" data-size="18"></span> เข้าสู่ระบบ
+          </button>
+        </form>
+
+        <button class="login-manual-btn" type="button" data-action="open-manual">
+          <span class="login-manual-icon" data-icon="bookOpen" data-size="18"></span>
+          <span class="login-manual-text"><strong>คู่มือการใช้งานระบบ</strong><span>อ่านวิธีใช้งานก่อนเข้าสู่ระบบ</span></span>
+          <span class="login-manual-arrow" data-icon="arrowRight" data-size="16"></span>
+        </button>
+
+        <p class="login-foot-note">
+          <span data-icon="info" data-size="15"></span>
+          <span>ระบบนี้เป็นต้นแบบสำหรับสาธิต ข้อมูลบัญชีและรหัสผ่านถูกเก็บในเบราว์เซอร์นี้เพื่อการทดลองเท่านั้น</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <main class="manual-view" id="manualView" hidden>
+    <header class="manual-topbar">
+      <div class="brand manual-brand">
+        <div class="brand-mark"><span data-icon="bookOpen" data-size="24"></span></div>
+        <div class="brand-text">
+          <span class="brand-name">BookDiwa</span>
+          <span class="brand-sub">ระบบยืม–คืนหนังสือ</span>
+        </div>
+      </div>
+      <button class="btn btn-secondary" type="button" data-action="close-manual">
+        <span data-icon="arrowLeft" data-size="17"></span> กลับไปหน้าเข้าสู่ระบบ
+      </button>
+    </header>
+    <div class="manual-container" id="manualContent"></div>
+  </main>
+
+  <div class="app-shell" id="appShell" hidden>
+    <div class="sidebar-overlay" id="sidebarOverlay" data-action="close-sidebar"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+      <div class="brand">
+        <div class="brand-mark"><span data-icon="bookOpen" data-size="24"></span></div>
+        <div class="brand-text">
+          <span class="brand-name">BookDiwa</span>
+          <span class="brand-sub">ระบบยืม–คืนหนังสือ</span>
+        </div>
+        <button class="icon-btn sidebar-close" type="button" data-action="close-sidebar" aria-label="ปิดเมนู">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <nav class="nav" aria-label="นำทางหลัก">
+        <p class="nav-label">ภาพรวม</p>
+        <a class="nav-item" href="#/dashboard" data-route="dashboard">
+          <span data-icon="dashboard"></span><span>แดชบอร์ด</span>
+        </a>
+
+        <p class="nav-label">รายการยืม–คืน</p>
+        <a class="nav-item" href="#/borrow" data-route="borrow">
+          <span data-icon="bookPlus"></span><span>ยืมหนังสือ</span>
+        </a>
+        <a class="nav-item" href="#/return" data-route="return">
+          <span data-icon="return"></span><span>คืนหนังสือ</span>
+          <span class="nav-badge" id="navOverdueBadge" hidden>0</span>
+        </a>
+
+        <p class="nav-label">ข้อมูลห้องสมุด</p>
+        <a class="nav-item" href="#/books" data-route="books">
+          <span data-icon="library"></span><span>จัดการหนังสือ</span>
+        </a>
+        <a class="nav-item" href="#/dewey" data-route="dewey">
+          <span data-icon="layers"></span><span>ระบบทศนิยมดิวอี้</span>
+        </a>
+        <a class="nav-item" href="#/members" data-route="members">
+          <span data-icon="users"></span><span>จัดการสมาชิก</span>
+        </a>
+        <a class="nav-item" href="#/history" data-route="history">
+          <span data-icon="history"></span><span>ประวัติการยืม–คืน</span>
+        </a>
+
+        <p class="nav-label" id="adminNavLabel" hidden>ผู้ดูแลระบบ</p>
+        <a class="nav-item" id="navAdmin" href="#/admin" data-route="admin" hidden>
+          <span data-icon="shield"></span><span>จัดการผู้ใช้งาน</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="rule-card">
+          <div class="rule-icon"><span data-icon="clock"></span></div>
+          <div>
+            <strong>กฎการยืมหนังสือ</strong>
+            <p>ยืมได้ <span id="ruleLoanDays">7</span> วัน<br>ค่าปรับ <span id="ruleFinePerDay">5</span> บาทต่อวัน</p>
+          </div>
+        </div>
+        <p class="sidebar-note">ข้อมูลถูกบันทึกในอุปกรณ์นี้อัตโนมัติ</p>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" type="button" data-action="open-sidebar" aria-label="เปิดเมนู" aria-controls="sidebar">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="breadcrumb" aria-label="ตำแหน่งปัจจุบัน">
+            <span class="crumb-root">ระบบห้องสมุด</span>
+            <span class="sep">/</span>
+            <strong id="topbarTitle">แดชบอร์ด</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="today-chip">
+            <span data-icon="calendar"></span>
+            <span id="topbarDate"></span>
+          </div>
+          <button class="icon-btn notif-btn" type="button" data-action="navigate" data-route="return" aria-label="ดูรายการที่เกินกำหนดคืน" title="รายการที่ต้องติดตาม">
+            <span data-icon="bell"></span>
+            <span class="notif-dot" id="notifDot" hidden></span>
+          </button>
+          <div class="profile-chip">
+            <div class="avatar av-admin" id="profileAvatar" aria-hidden="true">ผ</div>
+            <div class="profile-text">
+              <strong id="profileName">คุณบรรณารักษ์</strong>
+              <span id="profileRole">ผู้ดูแลระบบ</span>
+            </div>
+            <button class="icon-btn logout-btn" type="button" data-action="logout" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+              <span data-icon="logout" data-size="18"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="app" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript-box">กรุณาเปิดใช้งาน JavaScript เพื่อใช้งานระบบยืม–คืนหนังสือ</div>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

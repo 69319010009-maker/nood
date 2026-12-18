@@ -1,0 +1,12 @@
+﻿{
+  "name": "bookdiwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BookDiwa library management web app",
+  "scripts": {
+    "hatchet:smoke": "node freebuff-hatchet-smoke.cjs"
+  },
+  "dependencies": {
+    "@hatchet-dev/typescript-sdk": "1.51.0"
+  }
+}
